@@ -1,0 +1,13 @@
+packages:
+  - 'server'
+  - 'web'
+  - 'shared'
+
+# pnpm 11 syntax: a map of package matchers.
+# Required for native-binding packages (Prisma, bcrypt, esbuild).
+allowBuilds:
+  '@prisma/client': true
+  '@prisma/engines': true
+  bcrypt: true
+  esbuild: true
+  prisma: true

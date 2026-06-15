@@ -1,0 +1,24 @@
+# Build artifacts and dependencies — never copy these into the image
+node_modules/
+dist/
+build/
+.cache/
+.turbo/
+*.log
+
+# Local dev artifacts
+.env
+.env.local
+.env.*.local
+!.env.example
+coverage/
+.DS_Store
+.vscode/
+.idea/
+*.tsbuildinfo
+
+# Reference project (not part of the build)
+nogginbrains-reference/
+
+# Tests are not needed in the runtime image
+server/test/

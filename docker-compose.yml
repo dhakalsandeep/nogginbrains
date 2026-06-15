@@ -1,0 +1,82 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: nogginbrains-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nogginbrains
+      POSTGRES_PASSWORD: nogginbrains
+      POSTGRES_DB: nogginbrains
+    ports:
+      - "5432:5432"
+    volumes:
+      - nogginbrains_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nogginbrains -d nogginbrains"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # The API. JWT in httpOnly cookie, Postgres via Prisma.
+  server:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    image: nogginbrains-server:latest
+    container_name: nogginbrains-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: postgresql://nogginbrains:nogginbrains@db:5432/nogginbrains
+      JWT_SECRET: ${JWT_SECRET:-change-me-to-32-chars-or-more-in-production}
+      JWT_TTL: ${JWT_TTL:-30d}
+      # Inside the docker network the web service is reachable as "http://web:5173".
+      WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:5173}
+      # For the OAuth callbacks when running locally with port-mapping.
+      COOKIE_DOMAIN: ${COOKIE_DOMAIN:-localhost}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      COOKIE_SAMESITE: ${COOKIE_SAMESITE:-lax}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      GOOGLE_CALLBACK_URL: ${GOOGLE_CALLBACK_URL:-}
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+      GITHUB_CALLBACK_URL: ${GITHUB_CALLBACK_URL:-}
+      QUESTION_SIGNING_SECRET: ${QUESTION_SIGNING_SECRET:-change-me-to-32-chars-or-more}
+    ports:
+      - "4000:4000"
+
+  # The PWA. Vite dev server with HMR. Proxies /api → http://server:4000
+  # so the browser only ever talks to a single origin (avoids CORS quirks
+  # and keeps the JWT cookie same-origin).
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    image: nogginbrains-web:latest
+    container_name: nogginbrains-web
+    restart: unless-stopped
+    depends_on:
+      - server
+    environment:
+      # Inside the docker network, the server is reachable as "http://server:4000".
+      # The browser hits Vite at :5173, Vite forwards /api calls to this URL.
+      VITE_API_URL: http://server:4000
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./web/src:/app/web/src
+      - ./web/index.html:/app/web/index.html
+      - ./web/public:/app/web/public
+      - ./web/package.json:/app/web/package.json
+      - ./web/vite.config.ts:/app/web/vite.config.ts
+      - ./web/tsconfig.json:/app/web/tsconfig.json
+      - web_node_modules:/app/web/node_modules
+
+volumes:
+  nogginbrains_db_data:
+  web_node_modules:

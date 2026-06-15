@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#fb7185" />
+  <meta name="description" content="A free, friendly brain-teaser from Nog and Brains. 30 questions, ~15 min, with the most honest IQ estimate on the internet. For fun, not diagnosis." />
+  <meta name="keywords" content="nogginbrains, IQ test, brain test, free IQ, nog, brains, noggin" />
+  <meta property="og:title" content="NogginBrains — Test Your Noggin" />
+  <meta property="og:description" content="Two little brains, one big quiz. Take the friendliest IQ-style test on the internet." />
+  <meta property="og:type" content="website" />
+  <title>NogginBrains — Test Your Noggin</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ============== INTRO SCREEN ============== -->
+    <section id="screen-intro" class="screen active">
+      <div class="paper-bg"></div>
+      <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="doodle d-1">★</div>
+        <div class="doodle d-2">~</div>
+        <div class="doodle d-3">✦</div>
+        <div class="doodle d-4">?</div>
+        <div class="doodle d-5">!</div>
+      </div>
+      <div class="content intro-content">
+        <div class="mascot-row">
+          <img src="mascot-celebrate.png" alt="Nog the pink brain" class="mascot mascot-nog" />
+          <img src="mascot-thinking.png" alt="Brains the teal brain" class="mascot mascot-brains" />
+        </div>
+        <h1 class="title">NogginBrains</h1>
+        <p class="tagline">Two little brains. One big test.</p>
+        <p class="subtitle">A free brain-teaser from <strong>Nog</strong> and <strong>Brains</strong>.<br/>30 questions, ~15 min, zero judgment.</p>
+
+        <div class="feature-grid">
+          <div class="feature">
+            <div class="feature-icon">⚡</div>
+            <div class="feature-text">30 questions<br/>~15 min</div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">🎯</div>
+            <div class="feature-text">Adaptive<br/>tiebreakers</div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">🌈</div>
+            <div class="feature-text">Share-worthy<br/>results</div>
+          </div>
+        </div>
+
+        <button id="start-btn" class="btn btn-primary">
+          Let's Go <span class="arrow">→</span>
+        </button>
+        <p class="byline">— brought to you by Nog & Brains</p>
+        <p class="disclaimer">
+          For fun and curiosity only. Not a clinical assessment. We pinky-promise we won't psychoanalyze you.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============== TEST SCREEN ============== -->
+    <section id="screen-test" class="screen">
+      <div class="paper-bg paper-bg-light"></div>
+      <div class="test-header">
+        <div class="progress-info">
+          <div class="brand-mini">
+            <span class="brand-mini-dot brand-mini-dot-1"></span>
+            <span class="brand-mini-dot brand-mini-dot-2"></span>
+            <span class="brand-mini-text">NogginBrains</span>
+          </div>
+          <span id="q-counter">1 / 30</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <div class="test-meta">
+          <span id="q-category">Pattern</span>
+          <span class="timer" id="timer">⏱ 00:00</span>
+        </div>
+      </div>
+
+      <div class="question-area">
+        <h2 id="question-text" class="question-text">Loading…</h2>
+        <div id="options-container" class="options-container"></div>
+      </div>
+
+      <div class="test-footer">
+        <button id="next-btn" class="btn btn-primary" disabled>
+          Next →
+        </button>
+      </div>
+    </section>
+
+    <!-- ============== LOADING / CALCULATION ============== -->
+    <section id="screen-loading" class="screen">
+      <div class="loading-content">
+        <img src="mascot-thinking.png" alt="Brains is thinking" class="loading-mascot" />
+        <h2>Crunching the noggin numbers…</h2>
+        <p>Comparing you to a fictional population we made up 🧪</p>
+        <div class="loading-dots">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== RESULTS SCREEN ============== -->
+    <section id="screen-results" class="screen">
+      <div class="result-header">
+        <div class="result-emoji-row">
+          <img src="mascot-celebrate.png" alt="Nog celebrating" class="mascot-small mascot-nog-small" />
+          <span class="result-emoji" id="result-emoji">🧠</span>
+          <img src="mascot-celebrate.png" alt="Brains celebrating" class="mascot-small mascot-brains-small" />
+        </div>
+        <h1 id="result-label" class="result-label">—</h1>
+        <div class="iq-display">
+          <div class="iq-number" id="iq-number">100</div>
+          <div class="iq-label">your noggin score</div>
+        </div>
+        <div class="percentile" id="percentile-text">— percentile</div>
+      </div>
+
+      <div class="result-body">
+        <div class="result-card">
+          <h3>📊 Where your brains shone</h3>
+          <div id="category-breakdown" class="category-breakdown"></div>
+        </div>
+
+        <div class="result-card">
+          <h3>💬 What this actually means</h3>
+          <p id="result-description" class="result-description"></p>
+        </div>
+
+        <div class="result-card">
+          <h3>📈 Where you stand</h3>
+          <div class="scale-container">
+            <div class="scale">
+              <div class="scale-tick" style="left:0%"><span>70</span></div>
+              <div class="scale-tick" style="left:20%"><span>85</span></div>
+              <div class="scale-tick" style="left:50%"><span>100</span></div>
+              <div class="scale-tick" style="left:80%"><span>130</span></div>
+              <div class="scale-tick" style="left:100%"><span>145+</span></div>
+              <div id="scale-marker" class="scale-marker" style="left:50%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="share-image-btn" class="btn btn-primary">📸 Share Result Card</button>
+          <button id="challenge-btn" class="btn btn-secondary">⚔️ Challenge a Friend</button>
+          <button id="leaderboard-btn" class="btn btn-secondary">🏆 My Brains History</button>
+          <button id="review-btn" class="btn btn-secondary">📝 See What I Got Wrong</button>
+          <button id="restart-btn" class="btn btn-secondary">🔄 Try Again</button>
+        </div>
+
+        <p class="final-disclaimer">
+          Real IQ tests are long, expensive, and administered by a bored-looking psychologist. This is a free 15-min snapshot for fun. Use it to start conversations, settle bets, or fuel a friendly rivalry — not to make life decisions.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============== REVIEW SCREEN ============== -->
+    <section id="screen-review" class="screen">
+      <div class="review-header">
+        <button id="back-to-results" class="btn-icon">← Back</button>
+        <h2>📝 The Rundown</h2>
+      </div>
+      <div id="review-list" class="review-list"></div>
+    </section>
+
+    <!-- ============== LEADERBOARD SCREEN ============== -->
+    <section id="screen-leaderboard" class="screen">
+      <div class="review-header">
+        <button id="back-to-results-2" class="btn-icon">← Back</button>
+        <h2>🏆 My Brains History</h2>
+      </div>
+      <div class="lb-stats" id="lb-stats"></div>
+      <div class="lb-list" id="lb-list"></div>
+    </section>
+
+    <!-- ============== CHALLENGE BANNER (overlays on intro) ============== -->
+    <div id="challenge-banner" class="challenge-banner hidden">
+      <div class="challenge-content">
+        <div class="challenge-header">
+          <span class="challenge-emoji">⚔️</span>
+          <div>
+            <div class="challenge-title">A friend dared you!</div>
+            <div class="challenge-subtitle">They scored</div>
+          </div>
+          <button id="challenge-close" class="challenge-close">✕</button>
+        </div>
+        <div class="challenge-score">
+          <div class="challenge-iq" id="challenge-iq">127</div>
+          <div class="challenge-label" id="challenge-label">Above Average</div>
+        </div>
+        <button id="challenge-accept" class="btn btn-primary">Beat That →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast for share feedback -->
+  <div id="toast" class="toast"></div>
+
+  <script src="questions.js"></script>
+  <script src="leaderboard.js"></script>
+  <script src="share-card.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+version: "3.8"
+
+services:
+  nogginbrains:
+    build: .
+    container_name: nogginbrains
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    # If you have a reverse proxy in front (Traefik, Caddy, Nginx Proxy Manager),
+    # expose port 80 internally and let the proxy handle HTTPS.
+    #
+    # For Traefik example:
+    # labels:
+    #   - "traefik.enable=true"
+    #   - "traefik.http.routers.nogginbrains.rule=Host(`nogginbrains.com`)"
+    #   - "traefik.http.routers.nogginbrains.entrypoints=websecure"
+    #   - "traefik.http.routers.nogginbrains.tls.certresolver=letsencrypt"

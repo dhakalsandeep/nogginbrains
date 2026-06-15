@@ -1,0 +1,20 @@
+{
+  "name": "nogginbrains",
+  "version": "2.0.0",
+  "private": true,
+  "description": "NogginBrains v2 — a friendly brain-teaser PWA with accounts, history, daily challenges, and streaks.",
+  "scripts": {
+    "dev:server": "pnpm --filter @nogginbrains/server dev",
+    "dev:web": "pnpm --filter @nogginbrains/web dev",
+    "build:server": "pnpm --filter @nogginbrains/server build",
+    "build:web": "pnpm --filter @nogginbrains/web build",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "test:integration": "pnpm --filter @nogginbrains/server test:integration",
+    "db:migrate": "pnpm --filter @nogginbrains/server db:migrate",
+    "db:seed": "pnpm --filter @nogginbrains/server db:seed"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
