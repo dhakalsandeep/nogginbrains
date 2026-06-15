@@ -1,7 +1,6 @@
 /**
  * Entry point. Sets up the hash router, fetches the current user, and
  * dispatches to the right screen module.
- *
  * Hash routes:
  *   #/                 intro
  *   #/login            login (default mode = login)
@@ -13,6 +12,9 @@
  *   #/daily            daily
  *   #/challenges       inbox
  *   #/challenge/:id    challenge detail
+ *   #/privacy          legal: privacy policy
+ *   #/terms            legal: terms of service
+ *   #/disclaimer       legal: "for fun and curiosity only"
  */
 
 import { Auth } from './api.js';
@@ -26,6 +28,7 @@ import { renderDashboardScreen } from './screen-dashboard.js';
 import { renderDailyScreen } from './screen-daily.js';
 import { renderChallengesScreen } from './screen-challenges.js';
 import { renderChallengeDetailScreen } from './screen-challenge-detail.js';
+import { renderLegalScreen } from './screen-legal.js';
 
 const root = document.getElementById('app')!;
 if (!root) throw new Error('No #app root');
@@ -56,6 +59,9 @@ function route(): void {
   if (top === 'daily') return void renderDailyScreen(root);
   if (top === 'challenges') return void renderChallengesScreen(root);
   if (top === 'challenge' && arg) return void renderChallengeDetailScreen(root, arg);
+  if (top === 'privacy') return renderLegalScreen(root, 'privacy');
+  if (top === 'terms') return renderLegalScreen(root, 'terms');
+  if (top === 'disclaimer') return renderLegalScreen(root, 'disclaimer');
   renderIntroScreen(root);
 }
 

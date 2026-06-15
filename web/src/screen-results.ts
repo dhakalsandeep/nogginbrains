@@ -47,6 +47,7 @@ export function renderResultsScreen(root: HTMLElement): void {
           <div class="iq-label">your noggin score</div>
         </div>
         <div class="percentile">${percentile}th percentile</div>
+        <p class="inline-disclaimer">For fun and curiosity only. Not a clinical assessment. <a href="#/disclaimer">Read more</a></p>
       </div>
       <div class="result-body">
         <div class="result-card">

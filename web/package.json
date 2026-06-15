@@ -2,8 +2,9 @@
   "name": "@nogginbrains/web",
   "version": "2.0.0",
   "private": true,
-  "type": "module",
   "scripts": {
+    "predev": "node scripts/copy-legal.mjs",
+    "prebuild": "node scripts/copy-legal.mjs",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview --port 5173"
